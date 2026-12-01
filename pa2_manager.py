@@ -543,7 +543,7 @@ def act_change_splash(ip, png_path, reboot=False, hide_version=False, log=print)
 
 def act_restore_splash(ip, reboot=False, log=print):
     """Stellt das Original-dbx-Logo wieder her (Vorlage dbx_original.png)."""
-    orig = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logos", "dbx_original.png")
+    orig = _res("logos", "dbx_original.png")
     if os.path.exists(orig):
         return act_change_splash(ip, orig, reboot=reboot, log=log)
     with DEVICE_LOCK:
@@ -649,6 +649,11 @@ PALETTE = dict(BG="#16161e", CARD="#20202b", CARD2="#282835", BORD="#36364a",
 def _mix(hex1, hex2, t):
     a = [int(hex1[i:i+2], 16) for i in (1, 3, 5)]; b = [int(hex2[i:i+2], 16) for i in (1, 3, 5)]
     return "#%02x%02x%02x" % tuple(int(a[i]+(b[i]-a[i])*t) for i in range(3))
+
+def _res(*parts):
+    """Ressourcen-Pfad: funktioniert als Script UND als PyInstaller-EXE."""
+    base = getattr(sys, "_MEIPASS", None) or os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(base, *parts)
 
 def run_gui():
     import tkinter as tk
@@ -866,7 +871,7 @@ def run_gui():
 
     def open_logo_dialog(ip):
         from PIL import Image, ImageTk
-        logos_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logos")
+        logos_dir = _res("logos")
         win = tk.Toplevel(app); win.title("Start-Logo tauschen"); win.geometry("400x470"); win.configure(bg=BG)
         state = {"png": None}
         L(win, "Start-Logo (Boot-Bild) tauschen", bg=BG, size=12, bold=True).pack(pady=(12, 2))
