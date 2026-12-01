@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+dist/
+build/
+*.spec
+# never commit firmware / backups / personal data
+PA2image
+*.ldr
+PA2_Controller*
+PA2_Model*
+FrontPanel.bin
+*.bak_mgr
+*_Backup*/
+presets_backup*/
+*.hdf
